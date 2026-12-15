@@ -78,8 +78,14 @@ local function runEvade(onStatus)
         onStatus("Run")
         local f = loadstring
         if type(f) ~= "function" then f = _G["load" .. "string"] end
-        if f then f(src)() end
-        onStatus("Loaded ✓")
+        if type(f) ~= "function" then onStatus("✕ loadstring"); return end
+        local okRun, fn = pcall(f, src)
+        if okRun and type(fn) == "function" then
+            fn()
+            onStatus("Loaded ✓")
+        else
+            onStatus("✕ compile")
+        end
     end)
 end
 
